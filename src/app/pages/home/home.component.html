@@ -1,0 +1,14 @@
+<app-top-bar></app-top-bar>
+<app-header (bookAppointment)="openAppointment()"></app-header>
+<main>
+  <app-hero (bookAppointment)="openAppointment()" (onlineConsultation)="openAppointment('online')"></app-hero>
+  <app-treatments></app-treatments>
+  <app-treatment-gallery></app-treatment-gallery>
+  <app-patient-videos></app-patient-videos>
+  <app-about-doctor></app-about-doctor>
+  <app-testimonials></app-testimonials>
+  <app-cta-banner (bookAppointment)="openAppointment()"></app-cta-banner>
+</main>
+<app-footer (bookAppointment)="openAppointment()"></app-footer>
+<app-whatsapp-button></app-whatsapp-button>
+<app-appointment-modal [isOpen]="isAppointmentOpen" [visitType]="selectedVisitType" [phoneNumber]="clinicPhone" (closed)="isAppointmentOpen = false"></app-appointment-modal>

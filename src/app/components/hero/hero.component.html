@@ -1,0 +1,23 @@
+<section id="home" class="hero">
+  <div class="hero-wash"></div>
+  <div class="container hero-layout">
+    <div class="hero-copy fade-in">
+      <span class="hero-kicker"><span class="kicker-dot"></span> {{ 'YOUR PARTNER IN NATURAL WELLNESS' | translate }}</span>
+      <h1>{{ 'Gentle, Natural Healing for' | translate }} <span>{{ 'Lasting Wellness.' | translate }}</span></h1>
+      <p class="hero-description">{{ 'Discover thoughtful, personalized homeopathic care that works with your body — helping you feel well, naturally.' | translate }}</p>
+      <div class="hero-actions">
+        <button type="button" class="button button-primary" (click)="bookAppointment.emit()">{{ 'Book a Consultation' | translate }} <span aria-hidden="true">→</span></button>
+        <a class="button button-outline" href="#treatments"><span class="play-icon" aria-hidden="true">▷</span> {{ 'Explore Treatments' | translate }}</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-avatars" aria-hidden="true"><span>R</span><span>P</span><span>S</span><span>+</span></div>
+        <div><div class="trust-stars" [attr.aria-label]="'Five stars' | translate">★★★★★</div><p>{{ 'Trusted by' | translate }} <strong>12,000+</strong> {{ 'patients' | translate }}</p></div>
+        <span class="trust-divider"></span>
+        <div class="trust-experience"><strong>15+</strong><span>{{ 'years of' | translate }}<br>{{ 'clinical care' | translate }}</span></div>
+      </div>
+      <button class="video-link" type="button" (click)="onlineConsultation.emit()"><span class="video-play" aria-hidden="true">▶</span> {{ 'Prefer online? Book a video consultation' | translate }}</button>
+    </div>
+    <div class="hero-profile fade-in"><span class="hero-leaf leaf-a" aria-hidden="true">✳</span><span class="hero-leaf leaf-b" aria-hidden="true">✳</span><app-doctor-profile (schedule)="bookAppointment.emit()"></app-doctor-profile></div>
+  </div>
+  <div class="hero-bottom"><span>{{ 'CARE THAT FEELS NATURAL' | translate }}</span><span class="bottom-line"></span><span>{{ 'ROOTED IN WELLNESS' | translate }}</span></div>
+</section>

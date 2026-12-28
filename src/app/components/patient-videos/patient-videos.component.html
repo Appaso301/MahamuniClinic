@@ -1,0 +1,45 @@
+<section id="patient-videos" class="section patient-videos-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">{{ 'PATIENT STORIES ON VIDEO' | translate }}</span>
+      <h2>{{ 'Patient videos' | translate }}</h2>
+      <p>{{ 'Patient videos shared by the clinic will appear here.' | translate }}</p>
+    </div>
+
+    <article class="video-card">
+      <div class="video-frame">
+        <iframe
+          *ngIf="embedUrl; else videoPlaceholder"
+          [src]="embedUrl"
+          [title]="currentVideo.title?.[language.currentLanguage] || ('Patient video' | translate)"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+        <ng-template #videoPlaceholder>
+          <div class="video-placeholder" role="img" [attr.aria-label]="'Patient video will be added here.' | translate">
+            <span class="play-mark" aria-hidden="true">▶</span>
+            <span>{{ 'Patient video will be added here.' | translate }}</span>
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="video-details">
+        <div class="video-copy">
+          <h3>{{ currentVideo.title?.[language.currentLanguage] || ('Patient video' | translate) }}</h3>
+          <p>{{ currentVideo.description?.[language.currentLanguage] || ('Patient videos shared by the clinic will appear here.' | translate) }}</p>
+        </div>
+        <div class="video-controls" [attr.aria-label]="'Patient videos' | translate">
+          <button class="video-arrow" type="button" [attr.aria-label]="'Previous video' | translate" (click)="previous()">←</button>
+          <span>{{ 'Video' | translate }} {{ currentVideoIndex + 1 }} / {{ videos.length }}</span>
+          <button class="video-arrow" type="button" [attr.aria-label]="'Next video' | translate" (click)="next()">→</button>
+        </div>
+      </div>
+      <div class="video-indicators" role="group" [attr.aria-label]="'Patient videos' | translate">
+        <button *ngFor="let video of videos; let index = index" type="button" [class.active]="currentVideoIndex === index" [attr.aria-current]="currentVideoIndex === index ? 'true' : null" [attr.aria-label]="('Video' | translate) + ' ' + (index + 1)" (click)="goTo(index)"></button>
+      </div>
+    </article>
+    <p class="video-consent">{{ 'Patient videos are shared only with the patient’s consent. Individual experiences are not a guarantee of treatment results.' | translate }}</p>
+  </div>
+</section>

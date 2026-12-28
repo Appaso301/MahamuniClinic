@@ -1,0 +1,4 @@
+<nav *ngIf="isOpen" class="mobile-menu" [attr.aria-label]="'Main navigation' | translate">
+  <a *ngFor="let link of links" [href]="link.href" (click)="linkSelected.emit()">{{ link.label | translate }}</a>
+  <button class="button button-primary mobile-book" type="button" (click)="appointmentSelected.emit(); linkSelected.emit()">{{ 'Book Appointment' | translate }}</button>
+</nav>

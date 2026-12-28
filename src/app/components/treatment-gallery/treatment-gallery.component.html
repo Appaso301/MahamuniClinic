@@ -1,0 +1,54 @@
+<section id="stories" class="section gallery-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">{{ 'PATIENT STORIES, SHARED WITH CARE' | translate }}</span>
+      <h2>{{ 'Treatment photo gallery' | translate }}</h2>
+      <p>{{ 'Each slide shows the before-and-after photos together. Add another photo pair for the next slide.' | translate }}</p>
+    </div>
+
+    <div class="gallery-card">
+      <div class="photo-pair" role="group" [attr.aria-label]="'Photo set' | translate">
+        <figure class="photo-item">
+          <div class="photo-frame">
+            <img [src]="currentPhotos.beforeImage" [alt]="'Before treatment photo' | translate">
+            <figcaption>{{ 'BEFORE TREATMENT' | translate }}</figcaption>
+          </div>
+        </figure>
+        <figure class="photo-item">
+          <div class="photo-frame">
+            <img [src]="currentPhotos.afterImage" [alt]="'After treatment photo' | translate">
+            <figcaption>{{ 'AFTER TREATMENT' | translate }}</figcaption>
+          </div>
+        </figure>
+      </div>
+
+      <div class="gallery-bottom">
+        <div class="doctor-note">
+          <span class="note-icon" aria-hidden="true">✎</span>
+          <div>
+            <h3 *ngIf="currentPhotos.treatmentName; else genericNoteHeading">{{ currentPhotos.treatmentName | translate }}</h3>
+            <ng-template #genericNoteHeading><h3>{{ 'Doctor’s treatment note' | translate }}</h3></ng-template>
+            <p *ngIf="currentPhotos.doctorNote?.[language.currentLanguage]; else genericDoctorNote">{{ currentPhotos.doctorNote?.[language.currentLanguage] }}</p>
+            <ng-template #genericDoctorNote><p>{{ 'Doctor-written treatment notes will appear here.' | translate }}</p></ng-template>
+          </div>
+        </div>
+        <div class="slider-controls" [attr.aria-label]="'Photo set' | translate">
+          <button class="slider-arrow" type="button" [attr.aria-label]="'Previous photo set' | translate" (click)="previous()">←</button>
+          <span class="slide-count">{{ 'Photo set' | translate }} {{ currentSlide + 1 }} / {{ slides.length }}</span>
+          <span class="autoplay-countdown">
+            <span *ngIf="!autoPlayPaused">{{ 'Next image in' | translate }} <strong>{{ secondsUntilNext }}</strong> {{ 'seconds' | translate }}</span>
+            <span *ngIf="autoPlayPaused">{{ 'Slideshow paused' | translate }}</span>
+          </span>
+          <button class="slider-arrow" type="button" [attr.aria-label]="'Next photo set' | translate" (click)="next()">→</button>
+          <button class="slider-arrow autoplay-toggle" type="button" [attr.aria-label]="(autoPlayPaused ? 'Resume slideshow' : 'Pause slideshow') | translate" [attr.aria-pressed]="autoPlayPaused" (click)="toggleAutoPlay()">
+            <span aria-hidden="true">{{ autoPlayPaused ? '▶' : 'Ⅱ' }}</span>
+          </button>
+        </div>
+      </div>
+      <div class="slide-indicators" role="group" [attr.aria-label]="'Photo set' | translate">
+        <button *ngFor="let slide of slides; let index = index" type="button" [class.active]="currentSlide === index" [attr.aria-current]="currentSlide === index ? 'true' : null" [attr.aria-label]="('Photo set' | translate) + ' ' + (index + 1)" (click)="goTo(index)"></button>
+      </div>
+    </div>
+    <p class="consent-note">{{ 'Patient photos and treatment outcomes will only be shown with the patient’s consent.' | translate }}</p>
+  </div>
+</section>

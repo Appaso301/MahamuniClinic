@@ -1,0 +1,13 @@
+.cta-section { padding: 30px 0 86px; background: #fff; }
+.cta-card { position: relative; display: flex; min-height: 220px; overflow: hidden; align-items: center; justify-content: space-between; gap: 30px; padding: 43px 60px; border-radius: 24px; background: linear-gradient(112deg,#125333,#167140 60%,#20844b); color: #fff; box-shadow: 0 18px 38px rgba(20,91,49,.17); }
+.cta-copy { position: relative; z-index: 1; max-width: 625px; }
+.cta-eyebrow { color: #b9e0c2; font-size: .65rem; font-weight: 800; letter-spacing: .16em; }
+.cta-copy h2 { margin: 11px 0 10px; font: 700 clamp(1.55rem,3vw,2.25rem)/1.2 'Plus Jakarta Sans',sans-serif; letter-spacing: -.04em; }
+.cta-copy p { margin: 0; color: rgba(255,255,255,.76); font-size: .82rem; line-height: 1.7; }
+.cta-button { position: relative; z-index: 1; flex: 0 0 auto; background: #fff; color: #176137; }
+.cta-button:hover { background: #eef8f0; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.cta-leaf { position: absolute; color: rgba(220,245,225,.11); }
+.cta-left { top: -65px; left: -39px; font-size: 13rem; transform: rotate(-20deg); }
+.cta-right { right: 28%; bottom: -95px; font-size: 15rem; transform: rotate(25deg); }
+@media (max-width: 760px) { .cta-section { padding-bottom: 65px; } .cta-card { align-items: flex-start; flex-direction: column; padding: 36px 30px; } .cta-button { min-height: 48px; } }
+@media (max-width: 420px) { .cta-card { padding: 32px 23px; } }

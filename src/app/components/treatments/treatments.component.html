@@ -1,0 +1,18 @@
+<section id="treatments" class="section treatment-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">{{ 'CARE FOR EVERY YOU' | translate }}</span>
+      <h2>{{ 'Whole-person care, naturally.' | translate }}</h2>
+      <p>{{ 'From everyday concerns to long-standing conditions, your care begins with listening and is tailored to your individual needs.' | translate }}</p>
+    </div>
+    <div class="treatment-grid">
+      <article class="treatment-card" *ngFor="let treatment of treatments; let index = index">
+        <div class="treatment-card-top"><span class="treatment-icon" aria-hidden="true">{{ treatment.icon }}</span><span class="treatment-number">0{{ index + 1 }}</span></div>
+        <h3>{{ treatment.title | translate }}</h3>
+        <p>{{ treatment.description | translate }}</p>
+        <a href="#contact" [attr.aria-label]="('Ask about ' + treatment.title) | translate">{{ 'Learn more' | translate }} <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    <p class="treatment-note">{{ 'Every treatment plan is discussed with you and tailored to your health history and goals.' | translate }}</p>
+  </div>
+</section>

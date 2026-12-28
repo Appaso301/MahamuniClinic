@@ -1,27 +1,32 @@
-# MahamuniClinic
+# Mahamuni Homeopathic Clinic
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.15.
+Responsive Angular website for Mahamuni Homeopathic Clinic in Pune. Built with standalone Angular components and a frontend-only appointment request form.
 
-## Development server
+## Development
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+```sh
+npm install
+npm start
+```
 
-## Code scaffolding
+## Validation
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```sh
+npm run build
+npm test -- --watch=false
+```
 
-## Build
+The project uses the existing Angular 16 setup. Appointment submissions are local demonstrations only; they are not persisted or sent to the clinic, and the confirmation screen clearly says that clinic confirmation is still required.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Clinic details to verify before publishing
 
-## Running unit tests
+- The clinic phone/WhatsApp number is configured in `src/app/models/clinic-info.ts`.
+- Update the doctor's registration number in the doctor profile when it is supplied.
+- Replace the clearly marked illustrative testimonial content with verified, consented patient feedback.
+- Confirm the displayed clinic hours and address details with the clinic.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Treatment photo gallery
 
-## Running end-to-end tests
+The Treatment Gallery section is linked from the main navigation. Each slide displays a before/after photo pair together, with a 10-second countdown, autoplay, and pause/resume control. The initial pair is `src/assets/images/before.png` and `src/assets/images/after.png`. Add further pairs, treatment names, and doctor notes to the `slides` array in `src/app/components/treatment-gallery/treatment-gallery.component.ts`. Store additional photos under `src/assets/patient-stories/`; provide both English and Marathi notes when available.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The Patient Videos section is also linked from the main navigation. Add consented YouTube video IDs and localized titles/descriptions to the `videos` array in `src/app/components/patient-videos/patient-videos.component.ts`. Videos use YouTube's privacy-enhanced embed domain and display placeholders until IDs are supplied.
