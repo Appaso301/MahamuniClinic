@@ -1,0 +1,23 @@
+.site-footer { background: #113e2b; color: #fff; }
+.footer-main { display: grid; grid-template-columns: 1.55fr .8fr 1fr 1fr; gap: 50px; padding-block: 61px 55px; }
+.footer-brand { display: inline-flex; align-items: center; gap: 10px; }
+.footer-mark { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; background: rgba(255,255,255,.12); color: #b9e2c3; font-size: 1.55rem; }
+.footer-brand > span:last-child { display: flex; flex-direction: column; gap: 3px; }
+.footer-brand strong { font: 800 1.25rem 'Plus Jakarta Sans',sans-serif; letter-spacing: -.05em; }
+.footer-brand small { color: #a6c7ae; font-size: .52rem; font-weight: 700; letter-spacing: .1em; }
+.footer-about > p { max-width: 260px; margin: 18px 0; color: #bed0c2; font-size: .77rem; line-height: 1.8; }
+.footer-location { color: #c7d9ca; font-size: .75rem; }
+.footer-location span { margin-right: 5px; color: #9bcaa5; }
+.footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.footer-column h3 { margin: 4px 0 5px; font: 700 .86rem 'Plus Jakarta Sans',sans-serif; }
+.footer-column > a,.footer-column > p { margin: 0; color: #c1d1c5; font-size: .73rem; line-height: 1.6; }
+.footer-column > a:hover,.footer-phone:hover { color: #b9e4c4; }
+.footer-column .hours-closed { color: #91aa98; }
+.footer-contact > p { margin-bottom: -5px; }
+.footer-column .footer-phone { color: #fff; font-weight: 700; }
+.footer-appointment { margin-top: 4px; padding: 0; border: 0; background: none; color: #b5dfbe; font-size: .72rem; font-weight: 700; }
+.footer-appointment:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.12); }
+.footer-bottom-row { display: flex; min-height: 53px; align-items: center; justify-content: space-between; gap: 20px; color: #a9c1ae; font-size: .61rem; }
+@media (max-width: 850px) { .footer-main { grid-template-columns: repeat(2,1fr); gap: 35px 45px; } }
+@media (max-width: 540px) { .footer-main { grid-template-columns: 1fr 1fr; gap: 30px 18px; padding-block: 45px; } .footer-about { grid-column: 1/-1; } .footer-bottom-row { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding-block: 15px; } }

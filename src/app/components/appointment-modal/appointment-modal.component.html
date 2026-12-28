@@ -1,0 +1,65 @@
+<div *ngIf="isOpen" class="appointment-backdrop" (click)="close()" (keydown.escape)="close()">
+  <section class="appointment-dialog" role="dialog" aria-modal="true" aria-labelledby="appointment-title" (click)="$event.stopPropagation()">
+    <button class="modal-close" type="button" [attr.aria-label]="'Close appointment request' | translate" (click)="close()">×</button>
+    <ng-container *ngIf="!requestId; else requestSuccess">
+      <div class="modal-heading">
+        <span class="modal-icon" aria-hidden="true">✳</span>
+        <span class="eyebrow">{{ 'WE’RE HERE TO LISTEN' | translate }}</span>
+        <h2 id="appointment-title">{{ 'Request an appointment' | translate }}</h2>
+        <p>{{ 'Enter your details to preview a request. This demo does not contact the clinic.' | translate }}</p>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="form-grid">
+          <label class="form-field full-field">{{ 'Patient name' | translate }}
+            <input type="text" formControlName="patientName" autocomplete="name" [placeholder]="'Your full name' | translate" maxlength="90">
+            <small class="field-error" *ngIf="form.controls.patientName.touched && form.controls.patientName.hasError('required')">{{ 'Please enter your name.' | translate }}</small>
+            <small class="field-error" *ngIf="form.controls.patientName.touched && form.controls.patientName.hasError('maxlength')">{{ 'Name must be 90 characters or fewer.' | translate }}</small>
+          </label>
+          <label class="form-field">{{ 'Phone number' | translate }}
+            <input type="tel" formControlName="phoneNumber" autocomplete="tel" inputmode="tel" [placeholder]="'10-digit mobile number' | translate">
+            <small class="field-error" *ngIf="form.controls.phoneNumber.touched && form.controls.phoneNumber.hasError('required')">{{ 'Please enter your phone number.' | translate }}</small>
+            <small class="field-error" *ngIf="form.controls.phoneNumber.touched && form.controls.phoneNumber.hasError('indianMobile')">{{ 'Enter a valid Indian mobile number.' | translate }}</small>
+          </label>
+          <label class="form-field">{{ 'Preferred date' | translate }}
+            <input type="date" formControlName="preferredDate" [min]="minimumDate">
+            <small class="field-error" *ngIf="form.controls.preferredDate.touched && form.controls.preferredDate.hasError('required')">{{ 'Choose a preferred date.' | translate }}</small>
+            <small class="field-error" *ngIf="form.controls.preferredDate.touched && form.controls.preferredDate.hasError('pastDate')">{{ 'Date cannot be in the past.' | translate }}</small>
+          </label>
+          <label class="form-field">{{ 'Preferred time' | translate }}
+            <select formControlName="timeSlot">
+              <option value="" disabled>{{ 'Select a time slot' | translate }}</option>
+              <option value="Morning">{{ 'Morning · 10:00 AM – 3:00 PM' | translate }}</option>
+              <option value="Evening">{{ 'Evening · 5:00 PM – 8:30 PM' | translate }}</option>
+            </select>
+            <small class="field-error" *ngIf="form.controls.timeSlot.touched && form.controls.timeSlot.hasError('required')">{{ 'Choose a time slot.' | translate }}</small>
+          </label>
+          <label class="form-field">{{ 'Visit type' | translate }}
+            <select formControlName="visitType">
+              <option value="clinic">{{ 'In-Clinic Consultation' | translate }}</option>
+              <option value="online">{{ 'Online Video Consultation' | translate }}</option>
+            </select>
+          </label>
+          <label class="form-field full-field">{{ 'Health concern' | translate }} <span class="optional">{{ '(optional)' | translate }}</span>
+            <textarea formControlName="healthConcern" rows="3" maxlength="500" [placeholder]="'Briefly share your concern' | translate"></textarea>
+          </label>
+        </div>
+        <p *ngIf="submitError" class="submit-error" role="alert">{{ submitError | translate }}</p>
+        <button class="button button-primary submit-button" type="submit" [disabled]="form.invalid || isSubmitting">
+          <span *ngIf="!isSubmitting">{{ 'Send appointment request' | translate }} <span aria-hidden="true">→</span></span>
+          <span *ngIf="isSubmitting">{{ 'Sending request…' | translate }}</span>
+        </button>
+        <p class="privacy-note">{{ 'Demo only: your details are not saved or sent to the clinic. Call the clinic to arrange and confirm an appointment.' | translate }}</p>
+      </form>
+    </ng-container>
+    <ng-template #requestSuccess>
+      <div class="request-success" aria-live="polite">
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <span class="eyebrow">{{ 'REQUEST RECEIVED' | translate }}</span>
+        <h2 id="appointment-title">{{ 'Your details are ready.' | translate }}</h2>
+        <p>{{ 'Demo reference' | translate }} <strong>{{ requestId }}</strong>. {{ 'This demo does not send or save your request. No appointment is booked or confirmed; please call the clinic to discuss availability.' | translate }}</p>
+        <a class="button button-outline call-clinic" [href]="'tel:' + phoneNumber">{{ 'Call the clinic' | translate }}</a>
+        <button class="button button-primary success-close" type="button" (click)="close()">{{ 'Done' | translate }}</button>
+      </div>
+    </ng-template>
+  </section>
+</div>

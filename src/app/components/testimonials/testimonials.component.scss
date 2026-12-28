@@ -1,0 +1,17 @@
+.testimonials-section { background: #fff; }
+.testimonial-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.testimonial-card { padding: 24px; border: 1px solid #e6ede8; border-radius: 18px; background: linear-gradient(160deg,#fff,#fcfdfb); box-shadow: 0 9px 25px rgba(34,75,47,.035); transition: transform .22s,box-shadow .22s; }
+.testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(34,75,47,.09); }
+.review-top { display: flex; align-items: center; justify-content: space-between; }
+.review-stars { color: #e4a539; font-size: .82rem; letter-spacing: .12em; }
+.quote-mark { height: 38px; color: #d3e8d7; font: 800 3.5rem/.9 Georgia,serif; }
+.review-quote { min-height: 104px; margin: 13px 0 17px; color: #48594d; font: 500 .85rem/1.8 'Plus Jakarta Sans',sans-serif; }
+.review-category { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #eff7f0; color: #39804f; font-size: .65rem; font-weight: 700; }
+.review-person { display: flex; align-items: center; gap: 10px; margin-top: 19px; padding-top: 16px; border-top: 1px solid #edf1ed; }
+.review-avatar { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: #dfefe2; color: #277443; font-size: .75rem; font-weight: 700; }
+.review-person > span:nth-child(2) { display: flex; flex: 1; flex-direction: column; gap: 4px; }
+.review-person strong { font-size: .73rem; }
+.review-person small { color: #89938b; font-size: .63rem; }
+.review-check { color: #228046; font-size: .8rem; }
+.review-disclaimer { margin: 20px 0 0; color: #79867e; font-size: .68rem; text-align: center; }
+@media (max-width: 820px) { .testimonial-grid { grid-template-columns: 1fr; max-width: 580px; margin: auto; } .review-quote { min-height: 0; } }

@@ -1,0 +1,23 @@
+<article class="doctor-card">
+  <div class="doctor-art">
+    <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span>
+    <div class="doctor-portrait" aria-hidden="true">
+      <span class="portrait-hair"></span><span class="portrait-face"></span><span class="portrait-coat"></span><span class="portrait-stethoscope"></span>
+    </div>
+    <span class="experience-pill"><strong>15+</strong> {{ 'years of care' | translate }}</span>
+    <span class="plant plant-one" aria-hidden="true">✳</span><span class="plant plant-two" aria-hidden="true">✳</span>
+  </div>
+  <div class="doctor-info">
+    <div class="doctor-heading">
+      <div><span class="doctor-label">{{ 'MEET YOUR DOCTOR' | translate }}</span><h2>{{ 'Dr. Sandip Mahamuni' | translate }}</h2><p>{{ 'BHMS, MD (Homeopathy)' | translate }}</p></div>
+      <span class="verified" [attr.aria-label]="'Doctor profile' | translate">✦</span>
+    </div>
+    <div class="doctor-meta">
+      <span><b>15+</b><small>{{ "Years' experience" | translate }}</small></span>
+      <span><b>12,000+</b><small>{{ 'Patients treated' | translate }}</small></span>
+    </div>
+    <p class="registration">{{ 'Registration number:' | translate }} <strong>{{ 'Available on request' | translate }}</strong></p>
+    <div class="doctor-tags"><span>{{ 'Personalized care' | translate }}</span><span>{{ 'Classical homeopathy' | translate }}</span></div>
+    <button type="button" class="button button-primary doctor-cta" (click)="schedule.emit()">{{ 'Schedule a consultation' | translate }} <span aria-hidden="true">→</span></button>
+  </div>
+</article>

@@ -1,0 +1,18 @@
+{
+  "planHash": "5ea98d03f127e01524ba100bc5bee6c24dfc087146b13793437ddfcb05991d07",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-28T09:45:22.3784537Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": false,
+  "runningStep": "unit-tests",
+  "partialOutput": "\r\n\u003E mahamuni-clinic@0.0.0 test\r\n\u003E ng test --watch=false\r\n\r\n- Generating browser application bundles (phase: setup)...\r\n",
+  "cleanupCompleted": true,
+  "result": {
+    "setupSucceeded": false,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [],
+    "executions": []
+  }
+}

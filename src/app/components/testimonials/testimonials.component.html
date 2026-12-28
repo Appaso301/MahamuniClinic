@@ -1,0 +1,18 @@
+<section id="testimonials" class="section testimonials-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">{{ 'KIND WORDS, SHARED WITH CARE' | translate }}</span>
+      <h2>{{ 'What feeling heard can mean.' | translate }}</h2>
+      <p>{{ 'Thoughtful care starts with a conversation. We value every patient’s trust and the stories they choose to share.' | translate }}</p>
+    </div>
+    <div class="testimonial-grid">
+      <article class="testimonial-card" *ngFor="let testimonial of testimonials">
+        <div class="review-top"><span class="review-stars" [attr.aria-label]="'Five stars' | translate">★★★★★</span><span class="quote-mark" aria-hidden="true">“</span></div>
+        <p class="review-quote">“{{ testimonial.quote | translate }}”</p>
+        <div class="review-category">{{ testimonial.treatment | translate }}</div>
+        <div class="review-person"><span class="review-avatar" aria-hidden="true">P</span><span><strong>{{ testimonial.name | translate }}</strong><small>{{ testimonial.location | translate }} · {{ 'Shared feedback' | translate }}</small></span><span class="review-check" [attr.aria-label]="'Patient feedback' | translate">✓</span></div>
+      </article>
+    </div>
+    <p class="review-disclaimer">{{ 'Feedback displayed here is illustrative sample content. Please replace with verified, consented patient testimonials before publishing.' | translate }}</p>
+  </div>
+</section>
