@@ -18,6 +18,7 @@ export class HeaderComponent {
   readonly links: NavigationLink[] = [
     { label: 'Home', href: '#home' },
     { label: 'About Doctor', href: '#about' },
+    { label: 'Doctor Certificates', href: '#doctor-certificates' },
     { label: 'Treatments', href: '#treatments' },
     { label: 'Treatment Gallery', href: '#stories' },
     { label: 'Patient Videos', href: '#patient-videos' },

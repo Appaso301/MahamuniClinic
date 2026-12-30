@@ -1,19 +1,16 @@
 .top-bar { background: #124b35; color: rgba(255,255,255,.9); font-size: .76rem; }
-.top-bar-content { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px 18px; padding-block: 7px; }
+.top-bar-content { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding-block: 7px; }
 .top-item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
-.clinic-hours { justify-self: start; }
-.location { justify-self: center; }
-.phone { justify-self: end; }
-.monthly-clinic { grid-column: 1 / -1; justify-self: center; color: #d4ead9; }
+.saturday-closed { color: #d4ead9; }
+.monthly-clinic { flex: 1 0 100%; justify-content: center; color: #d4ead9; }
 .top-icon { color: #a7d7b4; font-size: 1rem; }
 .phone:hover { color: #b9e7c3; }
 @media (max-width: 720px) {
-  .top-bar-content { grid-template-columns: 1fr 1fr; gap: 6px 10px; }
-  .clinic-hours { grid-column: 1 / 2; }
-  .phone { grid-column: 2 / 3; }
+  .top-bar-content { justify-content: center; gap: 6px 10px; }
+  .clinic-hours { flex: 1 0 100%; justify-content: center; }
   .location { display: none; }
 }
 @media (max-width: 470px) {
-  .top-bar-content { grid-template-columns: 1fr; justify-items: center; gap: 4px; padding-block: 8px; font-size: .66rem; }
-  .clinic-hours, .phone, .monthly-clinic { grid-column: 1 / -1; justify-self: center; }
+  .top-bar-content { flex-direction: column; gap: 4px; padding-block: 8px; font-size: .66rem; }
+  .clinic-hours, .monthly-clinic { flex-basis: auto; }
 }

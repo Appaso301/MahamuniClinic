@@ -31,6 +31,10 @@ export class TreatmentGalleryComponent implements OnInit, OnDestroy {
       beforeImage: 'assets/images/before1.png',
       afterImage: 'assets/images/after1.png'
     },
+    {
+      beforeImage: 'assets/images/Before11.jpeg',
+      afterImage: 'assets/images/After11.jpeg'
+    },
   ];
   currentSlide = 0;
   currentPhotos: TreatmentPhotoSlide = this.slides[this.currentSlide];

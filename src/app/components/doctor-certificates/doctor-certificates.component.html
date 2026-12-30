@@ -1,0 +1,22 @@
+<section id="doctor-certificates" class="section certificates-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">{{ 'PROFESSIONAL CREDENTIALS' | translate }}</span>
+      <h2>{{ 'Doctor certificates' | translate }}</h2>
+      <p>{{ 'View the doctor’s certificates and professional credentials.' | translate }}</p>
+    </div>
+
+    <div class="certificate-grid">
+      <a
+        class="certificate-card"
+        *ngFor="let certificate of certificates"
+        [href]="certificate.image"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="(certificate.label | translate) + ' — ' + ('Open full-size image in a new tab' | translate)">
+        <img [src]="certificate.image" [alt]="certificate.label | translate" loading="lazy">
+        <span>{{ certificate.label | translate }}</span>
+      </a>
+    </div>
+  </div>
+</section>

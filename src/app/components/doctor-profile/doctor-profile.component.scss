@@ -3,13 +3,7 @@
 .art-orbit { position: absolute; border: 1px solid rgba(21,128,61,.14); border-radius: 50%; }
 .orbit-one { width: 220px; height: 220px; }
 .orbit-two { width: 285px; height: 285px; }
-.doctor-portrait { position: relative; z-index: 1; width: 156px; height: 184px; overflow: hidden; border-radius: 80px 80px 38px 38px; background: linear-gradient(160deg,#a8d3b2,#72ad81); }
-.portrait-face { position: absolute; z-index: 2; top: 34px; left: 48px; width: 61px; height: 79px; border-radius: 45% 45% 42% 42%; background: #c98562; }
-.portrait-hair { position: absolute; z-index: 3; top: 24px; left: 45px; width: 66px; height: 42px; border-radius: 50% 50% 38% 36%; background: #27382f; }
-.portrait-coat { position: absolute; z-index: 2; bottom: -26px; left: 20px; width: 118px; height: 88px; border-radius: 54% 54% 0 0; background: #fff; }
-.portrait-coat:before { position: absolute; top: 0; left: 54px; width: 2px; height: 64px; background: #d8e5dc; content: ''; }
-.portrait-stethoscope { position: absolute; z-index: 4; top: 103px; left: 72px; width: 27px; height: 37px; border: 2px solid #50846a; border-top: 0; border-radius: 0 0 18px 18px; }
-.portrait-stethoscope:after { position: absolute; right: -5px; bottom: -7px; width: 8px; height: 8px; border: 2px solid #50846a; border-radius: 50%; background: #fff; content: ''; }
+.doctor-photo { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
 .experience-pill { position: absolute; z-index: 5; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 7px; padding: 10px 13px; border: 1px solid rgba(228,240,231,.9); border-radius: 999px; background: rgba(255,255,255,.94); color: #55665a; font-size: .72rem; box-shadow: 0 7px 20px rgba(25,83,49,.08); }
 .experience-pill strong { color: #15803d; font: 800 1.1rem 'Plus Jakarta Sans',sans-serif; }
 .plant { position: absolute; color: rgba(21,128,61,.42); font-size: 2.7rem; }
