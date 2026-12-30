@@ -4,7 +4,7 @@
 .about-image { position: relative; display: flex; min-height: 430px; overflow: hidden; align-items: center; justify-content: center; border-radius: 30px 110px 30px 30px; background: radial-gradient(circle at 50% 43%,#e8f3e9 0 23%,transparent 24%),linear-gradient(145deg,#cfe5d3,#b7d6bd 52%,#e7f1e8); }
 .about-image:before,.about-image:after { position: absolute; width: 250px; height: 250px; border: 1px solid rgba(25,106,54,.13); border-radius: 50%; content: ''; }
 .about-image:after { width: 330px; height: 330px; }
-.about-image-plant { z-index: 1; color: rgba(28,118,58,.55); font-size: 13rem; transform: rotate(18deg); }
+.about-doctor-photo { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
 .about-roundel { position: absolute; z-index: 2; top: 26px; left: 24px; display: flex; width: 96px; height: 96px; flex-direction: column; align-items: center; justify-content: center; border: 5px solid rgba(255,255,255,.76); border-radius: 50%; background: #fff; color: #17663a; box-shadow: 0 9px 25px rgba(37,100,51,.11); }
 .about-roundel span { font: 800 1.5rem 'Plus Jakarta Sans',sans-serif; }
 .about-roundel small { margin-top: 2px; font-size: .47rem; font-weight: 800; letter-spacing: .08em; line-height: 1.35; text-align: center; }

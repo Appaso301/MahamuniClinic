@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 
 import { AboutDoctorComponent } from '../../components/about-doctor/about-doctor.component';
+import { DoctorCertificatesComponent } from '../../components/doctor-certificates/doctor-certificates.component';
 import { AppointmentModalComponent } from '../../components/appointment-modal/appointment-modal.component';
 import { CtaBannerComponent } from '../../components/cta-banner/cta-banner.component';
 import { FooterComponent } from '../../components/footer/footer.component';
@@ -22,6 +23,7 @@ import { CLINIC_PHONE_E164 } from '../../models/clinic-info';
     AboutDoctorComponent,
     AppointmentModalComponent,
     CtaBannerComponent,
+    DoctorCertificatesComponent,
     FooterComponent,
     HeaderComponent,
     HeroComponent,

@@ -1,0 +1,9 @@
+.certificates-section { background: #fff; }
+.certificate-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.certificate-card { display: flex; min-width: 0; flex-direction: column; gap: 12px; padding: 13px; border: 1px solid #e2ebe4; border-radius: 16px; background: #f8fbf8; color: #245b39; text-decoration: none; box-shadow: 0 8px 25px rgba(25,83,49,.06); transition: transform .2s ease, box-shadow .2s ease; }
+.certificate-card:hover, .certificate-card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(25,83,49,.13); }
+.certificate-card:focus-visible { outline: 3px solid #15803d; outline-offset: 3px; }
+.certificate-card img { display: block; width: 100%; height: 210px; border-radius: 9px; background: #fff; object-fit: contain; }
+.certificate-card span { font: 700 .82rem 'Plus Jakarta Sans',sans-serif; text-align: center; }
+@media (max-width: 900px) { .certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .certificate-grid { gap: 11px; } .certificate-card { padding: 9px; } .certificate-card img { height: 160px; } .certificate-card span { font-size: .74rem; } }
