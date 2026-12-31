@@ -4,7 +4,7 @@ import { BehaviorSubject } from 'rxjs';
 export type SupportedLanguage = 'en' | 'mr';
 
 const MARATHI_TRANSLATIONS: Record<string, string> = {
-  'Mon – Fri: 10:00 AM – 3:00 PM · 5:00 PM – 8:30 PM': 'सोमवार – शुक्रवार: सकाळी १०:०० – दुपारी ३:०० · संध्याकाळी ५:०० – ८:३०',
+  'Sun – Fri: 10:00 AM – 3:00 PM · 5:00 PM – 8:30 PM': 'रविवार – शुक्रवार: सकाळी १०:०० – दुपारी ३:०० · संध्याकाळी ५:०० – ८:३०',
   'Natepute, Maharashtra': 'नातेपुते, महाराष्ट्र',
   'Last Saturday every month — Wadki Gaon, Pune': 'प्रत्येक महिन्याच्या शेवटच्या शनिवारी — वडकी गाव, पुणे',
   'Pune, Maharashtra': 'पुणे, महाराष्ट्र',
