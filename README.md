@@ -16,7 +16,7 @@ npm run build
 npm test -- --watch=false
 ```
 
-The project uses the existing Angular 16 setup. Appointment submissions are local demonstrations only; they are not persisted or sent to the clinic, and the confirmation screen clearly says that clinic confirmation is still required.
+The project uses the existing Angular 16 setup. Appointment requests are sent through EmailJS. Configure `serviceId`, `templateId`, and `publicKey` in `src/environments/environment.ts`. In the EmailJS template, set the recipient directly to `booking@mahamunihomeopathicclinic.com` and use these template variables: `patient_name`, `phone_number`, `patient_phone`, `preferred_date`, `time_slot`, `preferred_time`, `visit_type`, and `health_concern`. `time_slot` contains the selected Morning/Evening value; `preferred_time` contains its formatted hours. Restrict the EmailJS service to the clinic website’s allowed origins and configure EmailJS rate limits. Only the EmailJS public key belongs in Angular; never put private keys or Upstash tokens in browser code. An accepted email request still needs clinic confirmation and does not itself book an appointment.
 
 ## Clinic details to verify before publishing
 
@@ -30,3 +30,5 @@ The project uses the existing Angular 16 setup. Appointment submissions are loca
 The Treatment Gallery section is linked from the main navigation. Each slide displays a before/after photo pair together, with a 10-second countdown, autoplay, and pause/resume control. The initial pair is `src/assets/images/before.png` and `src/assets/images/after.png`. Add further pairs, treatment names, and doctor notes to the `slides` array in `src/app/components/treatment-gallery/treatment-gallery.component.ts`. Store additional photos under `src/assets/patient-stories/`; provide both English and Marathi notes when available.
 
 The Patient Videos section is also linked from the main navigation. Add consented YouTube video IDs and localized titles/descriptions to the `videos` array in `src/app/components/patient-videos/patient-videos.component.ts`. Videos use YouTube's privacy-enhanced embed domain and display placeholders until IDs are supplied.
+
+The Specialities section lists consultation areas and includes a medical-care disclaimer. It does not promise outcomes or suggest replacing specialist or evidence-based care.

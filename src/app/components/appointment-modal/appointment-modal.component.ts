@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { EmailJSResponseStatus } from '@emailjs/browser';
 import { finalize, take } from 'rxjs';
 
 import { AppointmentRequest, VisitType } from '../../models/appointment.model';
@@ -35,7 +36,7 @@ export class AppointmentModalComponent implements OnChanges {
   @Input() phoneNumber = CLINIC_PHONE_E164;
   @Output() closed = new EventEmitter<void>();
   isSubmitting = false;
-  requestId = '';
+  requestSent = false;
   submitError = '';
   readonly form = this.formBuilder.nonNullable.group({
     patientName: ['', [Validators.required, Validators.maxLength(90)]],
@@ -50,9 +51,9 @@ export class AppointmentModalComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['isOpen']?.currentValue === true) {
-      this.requestId = '';
-      this.submitError = '';
       this.isSubmitting = false;
+      this.requestSent = false;
+      this.submitError = '';
       this.form.reset({
         patientName: '',
         phoneNumber: '',
@@ -74,19 +75,28 @@ export class AppointmentModalComponent implements OnChanges {
 
   submit(): void {
     this.submitError = '';
-    if (this.form.invalid || this.isSubmitting) {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
+    if (!this.appointments.isConfigured) {
+      this.submitError = 'Appointment email is not configured yet. Please call the clinic to submit your request.';
+      return;
+    }
+    if (this.isSubmitting) return;
 
-    this.isSubmitting = true;
     const request: AppointmentRequest = this.form.getRawValue();
+    this.isSubmitting = true;
     this.appointments.submitRequest(request).pipe(
       take(1),
       finalize(() => this.isSubmitting = false)
     ).subscribe({
-      next: (receipt) => this.requestId = receipt.requestId,
-      error: () => this.submitError = 'We could not send your request just now. Please try again or call the clinic.'
+      next: () => this.requestSent = true,
+      error: (error: unknown) => {
+        this.submitError = error instanceof EmailJSResponseStatus
+          ? `EmailJS error ${error.status}: ${error.text}`
+          : 'We could not send your request just now. Please try again or call the clinic.';
+      }
     });
   }
 
