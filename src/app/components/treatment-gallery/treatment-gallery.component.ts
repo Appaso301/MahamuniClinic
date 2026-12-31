@@ -36,8 +36,8 @@ export class TreatmentGalleryComponent implements OnInit, OnDestroy {
       afterImage: 'assets/images/After2.jpeg'
     },
     {
-      beforeImage: 'assets/images/Before3.jpeg',
-      afterImage: 'assets/images/After3.jpeg'
+      beforeImage: 'assets/images/After3.jpeg',
+      afterImage: 'assets/images/Before3.jpeg'
     },
     {
       beforeImage: 'assets/images/Before4.jpeg',
