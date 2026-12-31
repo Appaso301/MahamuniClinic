@@ -1,6 +1,7 @@
 import { SimpleChange } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { EmailJSResponseStatus } from '@emailjs/browser';
+import { of, throwError } from 'rxjs';
 
 import { AppointmentService } from '../../services/appointment.service';
 import { AppointmentModalComponent } from './appointment-modal.component';
@@ -11,11 +12,10 @@ describe('AppointmentModalComponent', () => {
   let appointmentService: jasmine.SpyObj<AppointmentService>;
 
   beforeEach(() => {
-    appointmentService = jasmine.createSpyObj<AppointmentService>('AppointmentService', ['submitRequest']);
-    appointmentService.submitRequest.and.returnValue(of({
-      requestId: 'AR-test',
-      status: 'demo-only'
-    }));
+    appointmentService = jasmine.createSpyObj<AppointmentService>('AppointmentService', ['submitRequest'], {
+      isConfigured: true
+    });
+    appointmentService.submitRequest.and.returnValue(of(undefined));
 
     TestBed.configureTestingModule({
       imports: [AppointmentModalComponent],
@@ -44,7 +44,39 @@ describe('AppointmentModalComponent', () => {
     expect(component.form.controls.preferredDate.hasError('pastDate')).toBeTrue();
   });
 
-  it('submits a valid request and reports an awaiting-confirmation receipt', () => {
+  it('does not submit an invalid request', () => {
+    component.submit();
+
+    expect(appointmentService.submitRequest).not.toHaveBeenCalled();
+  });
+
+  it('sends valid appointment details through the configured email service', () => {
+    component.form.setValue({
+      patientName: 'Asha Patil',
+      phoneNumber: '+91 98221 09372',
+      preferredDate: component.minimumDate,
+      timeSlot: 'Morning',
+      visitType: 'online',
+      healthConcern: 'Seasonal allergies'
+    });
+
+    component.submit();
+
+    expect(appointmentService.submitRequest).toHaveBeenCalledWith({
+      patientName: 'Asha Patil',
+      phoneNumber: '+91 98221 09372',
+      preferredDate: component.minimumDate,
+      timeSlot: 'Morning',
+      visitType: 'online',
+      healthConcern: 'Seasonal allergies'
+    });
+    expect(component.requestSent).toBeTrue();
+  });
+
+  it('shows EmailJS response details when sending is rejected', () => {
+    appointmentService.submitRequest.and.returnValue(
+      throwError(() => new EmailJSResponseStatus(412, 'Email service precondition failed'))
+    );
     component.form.setValue({
       patientName: 'Asha Patil',
       phoneNumber: '+91 98221 09372',
@@ -56,9 +88,7 @@ describe('AppointmentModalComponent', () => {
 
     component.submit();
 
-    expect(appointmentService.submitRequest).toHaveBeenCalled();
-    expect(component.requestId).toBe('AR-test');
-    expect(component.isSubmitting).toBeFalse();
+    expect(component.submitError).toBe('EmailJS error 412: Email service precondition failed');
   });
 
   it('emits close so the parent can reset open state', () => {

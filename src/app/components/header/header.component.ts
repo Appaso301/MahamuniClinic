@@ -20,6 +20,7 @@ export class HeaderComponent {
     { label: 'About Doctor', href: '#about' },
     { label: 'Doctor Certificates', href: '#doctor-certificates' },
     { label: 'Treatments', href: '#treatments' },
+    { label: 'Specialities', href: '#specialities' },
     { label: 'Treatment Gallery', href: '#stories' },
     { label: 'Patient Videos', href: '#patient-videos' },
     { label: 'Testimonials', href: '#testimonials' },

@@ -9,7 +9,3 @@ export interface AppointmentRequest {
   healthConcern: string;
 }
 
-export interface AppointmentRequestReceipt {
-  requestId: string;
-  status: 'demo-only';
-}

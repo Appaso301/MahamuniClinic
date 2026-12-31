@@ -10,6 +10,7 @@ import { HeroComponent } from '../../components/hero/hero.component';
 import { TestimonialsComponent } from '../../components/testimonials/testimonials.component';
 import { TreatmentGalleryComponent } from '../../components/treatment-gallery/treatment-gallery.component';
 import { PatientVideosComponent } from '../../components/patient-videos/patient-videos.component';
+import { SpecialtiesComponent } from '../../components/specialties/specialties.component';
 import { TopBarComponent } from '../../components/top-bar/top-bar.component';
 import { TreatmentsComponent } from '../../components/treatments/treatments.component';
 import { WhatsappButtonComponent } from '../../components/whatsapp-button/whatsapp-button.component';
@@ -31,6 +32,7 @@ import { CLINIC_PHONE_E164 } from '../../models/clinic-info';
     TopBarComponent,
     TreatmentGalleryComponent,
     PatientVideosComponent,
+    SpecialtiesComponent,
     TreatmentsComponent,
     WhatsappButtonComponent
   ],

@@ -1,0 +1,26 @@
+<section id="specialities" class="section specialties-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">{{ 'CLINICAL AREAS OF INTEREST' | translate }}</span>
+      <h2>{{ 'Specialities' | translate }}</h2>
+      <p>{{ 'These are areas patients ask about. Every person’s needs are different, and no outcome is guaranteed.' | translate }}</p>
+    </div>
+
+    <div class="specialty-grid">
+      <article
+        class="specialty-card"
+        *ngFor="let specialty of specialties; let index = index"
+        [style.animation-delay.ms]="index * 75">
+        <span class="specialty-icon" aria-hidden="true">{{ specialty.icon }}</span>
+        <span class="specialty-number">0{{ index + 1 }}</span>
+        <h3>{{ specialty.title | translate }}</h3>
+        <p>{{ specialty.description | translate }}</p>
+      </article>
+    </div>
+
+    <aside class="specialty-safety-note" role="note">
+      <span aria-hidden="true">ⓘ</span>
+      <p>{{ 'Homeopathy is not a substitute for evidence-based medical care. Do not stop or delay prescribed treatment. For serious, urgent or worsening symptoms, contact a qualified medical professional.' | translate }}</p>
+    </aside>
+  </div>
+</section>

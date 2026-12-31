@@ -1,16 +1,38 @@
 import { Injectable } from '@angular/core';
-import { Observable, delay, of } from 'rxjs';
+import emailjs from '@emailjs/browser';
+import { from, map, Observable, throwError } from 'rxjs';
 
-import { AppointmentRequest, AppointmentRequestReceipt } from '../models/appointment.model';
+import { AppointmentRequest } from '../models/appointment.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AppointmentService {
-  submitRequest(request: AppointmentRequest): Observable<AppointmentRequestReceipt> {
-    // Frontend-only placeholder; replace this observable with the clinic API when available.
-    void request;
-    return of<AppointmentRequestReceipt>({
-      requestId: `AR-${Date.now()}`,
-      status: 'demo-only'
-    }).pipe(delay(350));
+  get isConfigured(): boolean {
+    const { serviceId, templateId, publicKey } = environment.emailjs;
+    return Boolean(serviceId && templateId && publicKey);
+  }
+
+  submitRequest(request: AppointmentRequest): Observable<void> {
+    const { serviceId, templateId, publicKey } = environment.emailjs;
+    if (!serviceId || !templateId || !publicKey) {
+      return throwError(() => new Error('EmailJS appointment settings are incomplete.'));
+    }
+
+    const timeSlot = request.timeSlot === 'Morning'
+      ? 'Morning (9:30 AM – 1:30 PM)'
+      : 'Evening (5:00 PM – 8:30 PM)';
+    const visitType = request.visitType === 'online'
+      ? 'Online Video Consultation'
+      : 'In-Clinic Consultation';
+    return from(emailjs.send(serviceId, templateId, {
+      patient_name: request.patientName,
+      patient_phone: request.phoneNumber,
+      phone_number: request.phoneNumber,
+      preferred_date: request.preferredDate,
+      time_slot: request.timeSlot,
+      preferred_time: timeSlot,
+      visit_type: visitType,
+      health_concern: request.healthConcern || 'Not provided'
+    }, { publicKey })).pipe(map((): void => undefined));
   }
 }
