@@ -145,7 +145,7 @@ const MARATHI_TRANSLATIONS: Record<string, string> = {
   'Request an Appointment': 'भेटीची विनंती करा',
   'Explore': 'माहिती',
   'Clinic Hours': 'क्लिनिकची वेळ',
-  'Monday – Friday': 'सोमवार – शुक्रवार',
+  'Sunday – Friday': 'रविवार – शुक्रवार',
   'Saturday · Closed': 'शनिवार · बंद',
   'Get in touch': 'संपर्क साधा',
   'Questions or ready to talk?': 'काही प्रश्न आहेत किंवा बोलायचे आहे?',
