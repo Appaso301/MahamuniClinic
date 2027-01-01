@@ -22,7 +22,7 @@
           </label>
           <label class="form-field">{{ 'Visit place' | translate }}
             <select formControlName="visitPlace" (change)="onVisitPlaceChange()">
-              <option value="wadki">{{ 'Wadki/Pune' | translate }}</option>
+              <option value="wadki">{{ 'Vighnaharta Hospital Wadki, Pune' | translate }}</option>
               <option value="natepute">{{ 'Natepute' | translate }}</option>
             </select>
           </label>
@@ -51,12 +51,12 @@
               <span aria-hidden="true">▦</span>
               {{ selectedDateLabel || ('Choose a date' | translate) }}
             </button>
-            <small class="date-hint" *ngIf="form.controls.visitPlace.value === 'wadki'">{{ 'Wadki/Pune appointments are available only on the last Saturday of each month.' | translate }}</small>
+            <small class="date-hint" *ngIf="form.controls.visitPlace.value === 'wadki'">{{ 'Vighnaharta Hospital Wadki, Pune appointments are available only on the last Saturday of each month.' | translate }}</small>
             <small class="date-hint" *ngIf="form.controls.visitPlace.value === 'natepute'">{{ 'Natepute appointments are available Sunday to Friday. Saturdays are unavailable.' | translate }}</small>
             <small class="field-error" *ngIf="form.controls.preferredDate.touched && form.controls.preferredDate.hasError('required')">{{ 'Choose a preferred date.' | translate }}</small>
             <small class="field-error" *ngIf="form.controls.preferredDate.touched && form.controls.preferredDate.hasError('pastDate')">{{ 'Date cannot be in the past.' | translate }}</small>
             <small class="field-error" *ngIf="form.controls.preferredDate.touched && form.controls.preferredDate.hasError('unavailableVisitDate')">
-              {{ form.controls.visitPlace.value === 'wadki' ? ('Choose the last Saturday of the month for Wadki/Pune.' | translate) : ('Saturdays are unavailable for Natepute. Choose another date.' | translate) }}
+              {{ form.controls.visitPlace.value === 'wadki' ? ('Choose the last Saturday of the month for Vighnaharta Hospital Wadki, Pune.' | translate) : ('Saturdays are unavailable for Natepute. Choose another date.' | translate) }}
             </small>
             <div *ngIf="calendarOpen" id="appointment-date-calendar" class="date-calendar" role="dialog" [attr.aria-label]="'Choose a preferred date' | translate">
               <div class="calendar-heading">
