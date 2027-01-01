@@ -24,10 +24,16 @@ export class AppointmentService {
     const visitType = request.visitType === 'online'
       ? 'Online Video Consultation'
       : 'In-Clinic Consultation';
+    const visitPlace = request.visitPlace === 'wadki' ? 'Wadki/Pune' : 'Natepute';
+    const firstVisit = request.visitPlace === 'natepute' && request.firstVisit === 'no' ? 'No' : 'Yes';
     return from(emailjs.send(serviceId, templateId, {
       patient_name: request.patientName,
       patient_phone: request.phoneNumber,
       phone_number: request.phoneNumber,
+      visit_place_label: 'Visit Place',
+      visit_place: visitPlace,
+      first_visit: firstVisit,
+      case_paper_number: request.casePaperNumber || 'Not applicable (first visit or Wadki/Pune)',
       preferred_date: request.preferredDate,
       time_slot: request.timeSlot,
       preferred_time: timeSlot,

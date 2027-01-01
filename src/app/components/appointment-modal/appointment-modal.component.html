@@ -20,11 +20,68 @@
             <small class="field-error" *ngIf="form.controls.phoneNumber.touched && form.controls.phoneNumber.hasError('required')">{{ 'Please enter your phone number.' | translate }}</small>
             <small class="field-error" *ngIf="form.controls.phoneNumber.touched && form.controls.phoneNumber.hasError('indianMobile')">{{ 'Enter a valid Indian mobile number.' | translate }}</small>
           </label>
-          <label class="form-field">{{ 'Preferred date' | translate }}
-            <input type="date" formControlName="preferredDate" [min]="minimumDate">
+          <label class="form-field">{{ 'Visit place' | translate }}
+            <select formControlName="visitPlace" (change)="onVisitPlaceChange()">
+              <option value="wadki">{{ 'Wadki/Pune' | translate }}</option>
+              <option value="natepute">{{ 'Natepute' | translate }}</option>
+            </select>
+          </label>
+          <ng-container *ngIf="form.controls.visitPlace.value === 'natepute'">
+            <label class="form-field">{{ 'Is this your first visit?' | translate }}
+              <select formControlName="firstVisit" (change)="onFirstVisitChange()">
+                <option value="yes">{{ 'Yes, this is my first visit' | translate }}</option>
+                <option value="no">{{ 'No, I have visited before' | translate }}</option>
+              </select>
+            </label>
+            <label class="form-field">{{ 'Case paper number' | translate }}
+              <input
+                type="text"
+                formControlName="casePaperNumber"
+                maxlength="40"
+                [placeholder]="'Enter your case paper number' | translate">
+              <small class="field-hint" *ngIf="form.controls.firstVisit.value === 'yes'">{{ 'The clinic will provide a case paper number at your first visit.' | translate }}</small>
+              <small class="field-error" *ngIf="form.controls.casePaperNumber.touched && form.controls.casePaperNumber.hasError('required')">{{ 'Enter your case paper number for a returning visit.' | translate }}</small>
+              <small class="field-error" *ngIf="form.controls.casePaperNumber.touched && form.controls.casePaperNumber.hasError('maxlength')">{{ 'Case paper number must be 40 characters or fewer.' | translate }}</small>
+            </label>
+          </ng-container>
+          <div class="form-field date-picker-field">
+            <span class="field-label">{{ 'Preferred date' | translate }}</span>
+            <input type="hidden" formControlName="preferredDate">
+            <button class="date-select" type="button" [attr.aria-expanded]="calendarOpen" aria-haspopup="dialog" aria-controls="appointment-date-calendar" (click)="toggleCalendar()">
+              <span aria-hidden="true">▦</span>
+              {{ selectedDateLabel || ('Choose a date' | translate) }}
+            </button>
+            <small class="date-hint" *ngIf="form.controls.visitPlace.value === 'wadki'">{{ 'Wadki/Pune appointments are available only on the last Saturday of each month.' | translate }}</small>
+            <small class="date-hint" *ngIf="form.controls.visitPlace.value === 'natepute'">{{ 'Natepute appointments are available Sunday to Friday. Saturdays are unavailable.' | translate }}</small>
             <small class="field-error" *ngIf="form.controls.preferredDate.touched && form.controls.preferredDate.hasError('required')">{{ 'Choose a preferred date.' | translate }}</small>
             <small class="field-error" *ngIf="form.controls.preferredDate.touched && form.controls.preferredDate.hasError('pastDate')">{{ 'Date cannot be in the past.' | translate }}</small>
-          </label>
+            <small class="field-error" *ngIf="form.controls.preferredDate.touched && form.controls.preferredDate.hasError('unavailableVisitDate')">
+              {{ form.controls.visitPlace.value === 'wadki' ? ('Choose the last Saturday of the month for Wadki/Pune.' | translate) : ('Saturdays are unavailable for Natepute. Choose another date.' | translate) }}
+            </small>
+            <div *ngIf="calendarOpen" id="appointment-date-calendar" class="date-calendar" role="dialog" [attr.aria-label]="'Choose a preferred date' | translate">
+              <div class="calendar-heading">
+                <button type="button" class="calendar-nav" [disabled]="!canGoToPreviousMonth" [attr.aria-label]="'Previous month' | translate" (click)="changeCalendarMonth(-1)">‹</button>
+                <strong>{{ monthLabel }}</strong>
+                <button type="button" class="calendar-nav" [attr.aria-label]="'Next month' | translate" (click)="changeCalendarMonth(1)">›</button>
+              </div>
+              <div class="calendar-grid" role="grid">
+                <span class="calendar-weekday" *ngFor="let weekday of weekdays">{{ weekday }}</span>
+                <ng-container *ngFor="let day of calendarDays">
+                  <span *ngIf="!day" class="calendar-empty" aria-hidden="true"></span>
+                  <button
+                    *ngIf="day"
+                    type="button"
+                    class="calendar-day"
+                    role="gridcell"
+                    [disabled]="day.disabled"
+                    [class.selected]="day.selected"
+                    [attr.aria-pressed]="day.selected"
+                    [attr.aria-label]="day.value"
+                    (click)="selectCalendarDate(day)">{{ day.date.getDate() }}</button>
+                </ng-container>
+              </div>
+            </div>
+          </div>
           <label class="form-field">{{ 'Preferred time' | translate }}
             <select formControlName="timeSlot">
               <option value="" disabled>{{ 'Select a time slot' | translate }}</option>
