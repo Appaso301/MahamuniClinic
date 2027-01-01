@@ -44,6 +44,26 @@ app-root[lang='mr'] { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; 
 .fade-in { animation: fade-in .7s ease both; }
 @keyframes fade-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
+.appointment-dialog .date-picker-field { position: relative; }
+.appointment-dialog .field-label { color: #34463a; font-size: .73rem; font-weight: 700; }
+.appointment-dialog .date-select { display: flex; width: 100%; min-height: 43px; align-items: center; gap: 9px; border: 1px solid #dce7df; border-radius: 10px; padding: 10px 12px; background: #fff; color: #26382d; font: 400 .78rem 'Inter',sans-serif; text-align: left; cursor: pointer; }
+.appointment-dialog .date-select:focus-visible,.appointment-dialog .calendar-nav:focus-visible,.appointment-dialog .calendar-day:focus-visible { outline: 3px solid rgba(21,128,61,.35); outline-offset: 2px; }
+.appointment-dialog .date-select > span { color: #168044; font-size: 1rem; }
+.appointment-dialog .date-hint { color: #718077; font-size: .63rem; font-weight: 400; line-height: 1.45; }
+.appointment-dialog .date-calendar { position: absolute; z-index: 4; top: calc(100% + 6px); left: 0; width: min(310px, calc(100vw - 60px)); padding: 13px; border: 1px solid #dce7df; border-radius: 14px; background: #fff; box-shadow: 0 16px 38px rgba(7,34,17,.18); }
+.appointment-dialog .calendar-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; color: #244b34; font-size: .83rem; }
+.appointment-dialog .calendar-nav { display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 8px; background: #f0f7f2; color: #166534; font-size: 1.4rem; cursor: pointer; }
+.appointment-dialog .calendar-nav:disabled { opacity: .4; cursor: default; }
+.appointment-dialog .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.appointment-dialog .calendar-weekday { padding-block: 5px; color: #748078; font-size: .64rem; font-weight: 700; }
+.appointment-dialog .calendar-empty,.appointment-dialog .calendar-day { min-width: 0; height: 34px; }
+.appointment-dialog .calendar-day { border: 0; border-radius: 8px; background: transparent; color: #26382d; font-size: .75rem; cursor: pointer; }
+.appointment-dialog .calendar-day:not(:disabled):hover { background: #edf7ef; color: #166534; }
+.appointment-dialog .calendar-day:disabled { color: #c0c9c2; text-decoration: line-through; cursor: not-allowed; }
+.appointment-dialog .calendar-day.selected { background: #15803d; color: #fff; font-weight: 700; }
+.appointment-dialog .calendar-day.selected:disabled { color: #fff; }
+.appointment-dialog .field-hint { color: #718077; font-size: .63rem; font-weight: 400; line-height: 1.45; }
+
 @media (max-width: 640px) {
   .container { width: min(100% - 36px, 500px); }
   .section { padding: 70px 0; }
